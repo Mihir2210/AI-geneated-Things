@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ink Atelier — Your name in calligraphy</title>
+  <meta name="description" content="Type your name and watch it become a handwritten calligraphy flourish on paper." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171310'/%3E%3Cpath d='M16 5c5 5 7 9 7 12a7 7 0 0 1-14 0c0-3 2-7 7-12z' fill='none' stroke='%23c9a96a' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='17' r='2' fill='%23c9a96a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <!-- ───────────────────────── Home ───────────────────────── -->
+    <section class="hero" id="home">
+      <p class="eyebrow">The Ink Atelier · Est. MMXXVI</p>
+      <h1>
+        Your name,
+        <span class="accent">in ink.</span>
+      </h1>
+      <p class="lede">
+        Type a name and watch it become a handwritten flourish — pressed onto paper,
+        ready to keep.
+      </p>
+
+      <form id="name-form" autocomplete="off">
+        <div class="field">
+          <label class="sr-only" for="name">Your name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Your name"
+            maxlength="32"
+            spellcheck="false"
+            autofocus
+          />
+          <button class="inscribe" type="submit">
+            Inscribe
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+
+        <div class="options">
+          <div class="option">
+            <span class="option-label">Hand</span>
+            <div class="styles" role="radiogroup" aria-label="Calligraphy style">
+              <button type="button" role="radio" aria-checked="true" data-style="signature" style="--preview: 'Great Vibes'">Signature</button>
+              <button type="button" role="radio" aria-checked="false" data-style="pointed" style="--preview: 'Mrs Saint Delafield'">Pointed pen</button>
+              <button type="button" role="radio" aria-checked="false" data-style="copperplate" style="--preview: 'Pinyon Script'">Copperplate</button>
+              <button type="button" role="radio" aria-checked="false" data-style="brush" style="--preview: 'Alex Brush'">Brush</button>
+            </div>
+          </div>
+
+          <div class="option">
+            <span class="option-label">Ink</span>
+            <div class="inks" role="radiogroup" aria-label="Ink colour">
+              <button type="button" role="radio" aria-checked="true" data-ink="noir" style="--swatch: #1a1712" title="Noir"></button>
+              <button type="button" role="radio" aria-checked="false" data-ink="sepia" style="--swatch: #4a3524" title="Sepia"></button>
+              <button type="button" role="radio" aria-checked="false" data-ink="indigo" style="--swatch: #22305c" title="Indigo"></button>
+              <button type="button" role="radio" aria-checked="false" data-ink="burgundy" style="--swatch: #5c2028" title="Burgundy"></button>
+              <button type="button" role="radio" aria-checked="false" data-ink="moss" style="--swatch: #2f4232" title="Moss"></button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <p class="hint">Press <kbd>Enter</kbd> to set the pen to paper</p>
+    </section>
+
+    <!-- ──────────────────────── Studio ──────────────────────── -->
+    <section class="studio" id="studio" hidden aria-live="polite">
+      <div class="paper" id="paper">
+        <div class="paper-inner">
+          <svg
+            id="name-svg"
+            viewBox="0 0 1200 440"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label="Calligraphy of the name"
+          >
+            <g id="ink-reveal" class="ink-reveal">
+              <text id="name-text" x="600" y="250" font-size="200" text-anchor="middle">Name</text>
+            </g>
+
+            <g class="ornament" aria-hidden="true">
+              <path pathLength="1" d="M 300 336 C 430 374 770 374 900 336 C 930 327 934 348 906 350" />
+              <path pathLength="1" d="M 300 336 C 268 330 262 352 288 356" />
+              <circle cx="600" cy="363" r="2.6" />
+            </g>
+          </svg>
+
+          <p class="caption">
+            <span id="caption-name">Name</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="caption-style">Signature</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="again">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg>
+          Write another
+        </button>
+        <button type="button" class="solid" id="download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+          <span>Save as image</span>
+        </button>
+      </div>
+
+      <p class="studio-note">A keepsake, 2400 × 1500 px</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ink, paper &amp; a steady hand.</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span>Made in the browser</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
